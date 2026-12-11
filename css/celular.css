@@ -1,0 +1,208 @@
+:root {
+  --marrom: #3a2a20;
+  --marrom-escuro: #2b1e16;
+  --rosa: #b56a6a;
+  --rosa-claro: #f3e2e2;
+  --texto: #4a4a4a;
+  --branco: #ffffff;
+  --arredondamento: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  color: var(--texto);
+  background: var(--branco);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+.conteudo {
+  width: 100%;
+  padding: 0 20px;
+}
+
+/* Títulos */
+.secao__titulo {
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--marrom);
+  margin-bottom: 18px;
+}
+
+.secao__titulo--centralizado { text-align: center; }
+
+.cursiva {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--rosa);
+  margin-bottom: 2px;
+}
+
+.secao__texto {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+/* Botões */
+.botao {
+  display: block;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-align: center;
+  text-decoration: none;
+  color: var(--branco);
+  background: var(--marrom);
+  border: none;
+  border-radius: 999px;
+  padding: 16px 24px;
+  cursor: pointer;
+}
+.botao:active { background: var(--marrom-escuro); }
+
+/* ===== CAPA ===== */
+.capa {
+  background: linear-gradient(180deg, var(--rosa-claro) 0%, #fdf8f8 55%, var(--rosa) 100%);
+  padding: 40px 0 0;
+}
+
+.capa__interno {
+  display: flex;
+  flex-direction: column;   /* empilhado */
+  gap: 24px;
+}
+
+.capa__imagem img {
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--arredondamento);
+}
+
+.capa__texto  { order: 1; }  /* texto primeiro */
+.capa__imagem { order: 2; }  /* foto depois */
+
+
+/* Formulário empilhado */
+.formulario { display: flex; flex-direction: column; gap: 10px; }
+.formulario__linha { display: flex; flex-direction: column; gap: 10px; }
+
+.formulario__campo {
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  padding: 15px 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  background: var(--branco);
+  outline: none;
+}
+.formulario__campo:focus { border-color: var(--rosa); }
+
+.botao--formulario { border-radius: 8px; text-transform: none; }
+
+.capa__imagem img {
+  width: 100%;
+  border-radius: var(--arredondamento) var(--arredondamento) 0 0;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.capa__imagem img {
+  width: 100%;
+  height: 100%;
+  max-height: 620px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--arredondamento) var(--arredondamento) 0 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+
+/* ===== SEÇÕES ===== */
+.secao { padding: 56px 0; }
+
+.secao--curso {
+  background: linear-gradient(180deg, #fdf8f8 0%, var(--rosa-claro) 60%, #fdf8f8 100%);
+}
+
+/* Ordem invertida: texto primeiro, imagem depois */
+.curso__interno { display: flex; flex-direction: column; gap: 28px; }
+.curso__texto { order: 1; }
+.curso__imagem { order: 2; }
+
+.curso__imagem img { width: 100%; border-radius: var(--arredondamento); object-fit: cover; }
+
+.curso__texto .botao { margin-top: 6px; }
+
+/* Para quem é — 2 colunas */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.cartao {
+  background: var(--branco);
+  border: 1.5px solid var(--rosa);
+  border-radius: var(--arredondamento);
+  padding: 22px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cartao__imagem {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cartao__texto { font-size: 13px; font-weight: 500; color: var(--marrom); line-height: 1.4; }
+
+.publico__chamada { margin-top: 32px; }
+
+/* Com quem vai aprender */
+.secao--professora {
+  background: linear-gradient(180deg, #fdf8f8 0%, var(--rosa-claro) 100%);
+}
+
+.professora__interno { display: flex; flex-direction: column; gap: 24px; }
+
+.professora__imagem img { width: 100%; border-radius: var(--arredondamento); object-fit: cover; }
+
+.professora__nome { font-size: 16px; font-weight: 600; color: var(--marrom); margin-bottom: 10px; }
+
+.professora__imagem img {
+  width: 100%;
+  border-radius: var(--arredondamento) var(--arredondamento) 0 0;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+/* ===== RODAPÉ ===== */
+.rodape {
+  background: var(--marrom-escuro);
+  color: #e9e2dd;
+  text-align: center;
+  padding: 24px 20px;
+  font-size: 14px;
+}
